@@ -85,8 +85,21 @@
   - English Misconception Posters (WB pp. 117–119 — replaced Class 1 posters; noted printed sum `95.15%` on p. 117 and bar-estimated A/C/D or B/C values on pp. 118–119) → `src/data/english/misconceptions.ts`
   - Maths Magic – 2 Workbook Contents (WB p. 121)
   - Maths Unit 4 — Play with Numbers (WB pp. 122–134, **complete!** — WS 1–12 + Self Assessment) → `src/data/maths/u4_numbers.ts`
-  - Maths Unit 5 — How Many Times? (WB pp. 135–144, **partial** — WS 1–10, continued in WB Part 6; noted Telugu header typo on p. 137, Telugu prompt typo on p. 142, and Sub Topic banner typo on p. 143) → `src/data/maths/u5_multiply.ts`
-- **WB Parts 6–7:** Pending upload (Maths Magic – 2 Units 5–9 + Misconception Posters, pp. 145–184)
+  - Maths Unit 5 — How Many Times? (WB pp. 135–145, **now complete!** — WS 1–10 + Self Assessment; noted Telugu header typo on p. 137, Telugu prompt typo on p. 142, Sub Topic banner typo on p. 143, and `3 × ___` typo on p. 145) → `src/data/maths/u5_multiply.ts`
+- **WB Part 6 (`2_wb-6`, PDF pp. 1–30):** **COMPLETE!** (**Maths Magic – 2 Workbook pp. 145–174**)
+  - Unit 5 Self Assessment (WB p. 145) → `src/data/maths/u5_multiply.ts`
+  - Unit 6 — Share It (WB pp. 146–152, **complete!** — WS 1–5, 7 + Self Assessment; noted printed workbook skips WS 6 numbering) → `src/data/maths/u6_share.ts`
+  - Unit 7 — Let Us Measure (WB pp. 153–163, **complete!** — WS 1–7 + Self Assessment; verified balance & box-ruler math) → `src/data/maths/u7_measure.ts`
+  - Unit 8 — Time (WB pp. 164–171, **complete!** — WS 1–7 + Self Assessment; noted WB p. 170 prompt wording vs diagram facing East) → `src/data/maths/u8_time.ts`
+  - Unit 9 — Shapes Around Us (WB pp. 172–179, **complete!** — WS 1–6 + Self Assessment; cropped `wb_u9_castle.jpg` & `wb_u9_diamond.jpg`) → `src/data/maths/u9_shapes.ts`
+- **WB Part 7 (`2_wb-7`, PDF pp. 1–10):** **COMPLETE!** (**100% COMPLETE — All 12/12 Textbooks + All 7/7 Workbooks + All 10 Class 2 Misconception Posters!**)
+  - Unit 9 completion — WS 4–6 + Self Assessment (WB pp. 175–179) → `src/data/maths/u9_shapes.ts`
+  - Maths Misconception Posters (WB pp. 180–184 — all 5 Class 2 Maths posters migrated; noted printed percentage sum discrepancies `97%, 105.7%, 94.8%, 96.3%, 95%` and p. 182 `"option C"` body typo referring to option B) → `src/data/maths/misconceptions.ts`
+
+## Completion Summary
+- **Textbooks:** 12/12 parts complete (Telugu లోగిలి – 2, English Blossoms – 2, Maths Magic – 2)
+- **Workbooks:** 7/7 parts complete (Telugu pp. 1–54, English pp. 55–120, Maths pp. 121–184)
+- **Misconception Posters:** 10/10 Class 2 posters complete (Telugu: 2, English: 3, Maths: 5)
 
 ## Notes
 - Raw PDFs are deleted immediately after cropping so the app stays lightweight (zero `.pdf` files stored).

@@ -5,9 +5,9 @@ export const maU5Multiply: UnitLesson = {
   subject: 'maths',
   number: 'Unit 5',
   title: 'How Many Times? · ఎన్ని రెట్లు?',
-  subtitle: 'Equal groups, repeated addition, Tables 1–5 & 10, word problems & 2-digit × 1 (WS 1–10)',
+  subtitle: 'Equal groups, Tables 1–5 & 10, word problems, 2-digit × 1 & Self Assessment',
   month: 'December',
-  pages: 'TB pp. 188–225 · WB pp. 135–144 (cont.)',
+  pages: 'TB pp. 188–225 · WB pp. 135–145',
   focusBadge: '× · Tables 1–5, 10',
   lang: 'en-IN',
   steps: [
@@ -112,7 +112,7 @@ export const maU5Multiply: UnitLesson = {
       block: {
         type: 'quiz',
         title: 'Worksheets 9–10 — Word Problems & 2-Digit × 1 (WB pp. 143–144)',
-        instruction: 'Note: WB p. 143 Sub Topic banner misprints "Comparison of Numbers" instead of Word Problems. Remaining Unit 5 page continues in WB Part 6.',
+        instruction: 'Note: WB p. 143 Sub Topic banner misprints "Comparison of Numbers" instead of Word Problems.',
         questions: [
           {id: 'w9-1', prompt: 'WS 9 Q1: 4 rows of plants with 2 plants in each row. Total plants = ?', emoji: '🪴', options: ['6', '8', '10'], correctIndex: 1},
           {id: 'w9-2', prompt: 'WS 9 Q2: 5 rickshaws each carry 3 people. Total people = ?', emoji: '🛺', options: ['8', '15', '18'], correctIndex: 1},
@@ -123,6 +123,32 @@ export const maU5Multiply: UnitLesson = {
           {id: 'w10-1d', prompt: 'WS 10 Q1: 14 × 3 = ?', emoji: '✖️', options: ['32', '42', '44'], correctIndex: 1},
           {id: 'w10-2', prompt: 'WS 10 Q2: 2 egg trays with 30 eggs each. Total eggs = ?', emoji: '🥚', options: ['32', '50', '60'], correctIndex: 2},
           {id: 'w10-3', prompt: 'WS 10 Q3: Anil has 4 packets of 12 biscuits each. Total biscuits = ?', emoji: '🍪', options: ['16', '44', '48'], correctIndex: 2},
+        ],
+      },
+    },
+    {
+      id: 'self-assessment',
+      label: 'Self Assess',
+      emoji: '⭐',
+      block: {
+        type: 'quiz',
+        title: 'Self Assessment — Multiplication Recap (WB p. 145)',
+        instruction: 'Complete the recap questions for Unit 5.',
+        questions: [
+          {id: 'sa1a', prompt: 'Q1a: 3 + 3 + 3 + 3 + 3 = ___ × 3', emoji: '✖️', options: ['4', '5', '6'], correctIndex: 1},
+          {
+            id: 'sa1b',
+            prompt: 'Q1b: 5 + 5 + 5 + 5 = 4 × 5 (note WB prints "3 × ___" typo!)',
+            emoji: '✖️',
+            options: ['20 (4 × 5)', '15 (3 × 5)', '25 (5 × 5)'],
+            correctIndex: 0,
+            explanation: 'WB p. 145 prints 4 blanks of 5 on the left with "3 × ___" on the right.',
+          },
+          {id: 'sa1c', prompt: 'Q1c: 2 + 2 + 2 + 2 + 2 + 2 = ___ × ___', emoji: '✖️', options: ['6 × 2 = 12', '5 × 2 = 10', '4 × 2 = 8'], correctIndex: 0},
+          {id: 'sa1d', prompt: 'Q1d: 7 + 7 + 7 + 7 = ___ × ___', emoji: '✖️', options: ['4 × 7 = 28', '3 × 7 = 21', '5 × 7 = 35'], correctIndex: 0},
+          {id: 'sa2a', prompt: 'Q2a (+10 chain): 10, 20, 30, ___, 50, ___, 70, 80, ___, 100', emoji: '🔟', options: ['40, 60, 90', '35, 55, 85', '45, 65, 95'], correctIndex: 0},
+          {id: 'sa2b', prompt: 'Q2b (+5 zigzag): 5, 10, ___, 20, 25, ___, 35, 40, ___, 50', emoji: '5️⃣', options: ['15, 30, 45', '12, 28, 42', '15, 32, 48'], correctIndex: 0},
+          {id: 'sa3', prompt: 'Q3: 3×2=?, 6×5=?, 0×6=?, 8×4=?', emoji: '🔁', options: ['6, 30, 0, 32', '5, 11, 6, 12', '6, 35, 0, 28'], correctIndex: 0},
         ],
       },
     },
