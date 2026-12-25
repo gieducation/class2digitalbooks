@@ -21,10 +21,12 @@ import {maU4NumbersTb} from './maths/u4_numbers.tb';
 import {maU5MultiplyTb} from './maths/u5_multiply.tb';
 import {maU6ShareTb} from './maths/u6_share.tb';
 import {maU7MeasureTb} from './maths/u7_measure.tb';
+import {maU8TimeTb} from './maths/u8_time.tb';
+import {maU9ShapesTb} from './maths/u9_shapes.tb';
 
 /**
  * Central registry linking each Class 2 Workbook lesson ID to its interactive Textbook module.
- * Currently registered: Telugu లోగిలి – 2 (100%) + English Blossoms – 2 (100%) + Maths Units 4–6 (complete) + Unit 7 (pp. 246–258 partial).
+ * Currently registered: Telugu లోగిలి – 2 (100%) + English Blossoms – 2 (100%) + Maths Units 4–8 (complete) + Unit 9 (pp. 302–318 partial).
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [lesson09Tb.id]: lesson09Tb,
@@ -49,6 +51,8 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [maU5MultiplyTb.id]: maU5MultiplyTb,
   [maU6ShareTb.id]: maU6ShareTb,
   [maU7MeasureTb.id]: maU7MeasureTb,
+  [maU8TimeTb.id]: maU8TimeTb,
+  [maU9ShapesTb.id]: maU9ShapesTb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {

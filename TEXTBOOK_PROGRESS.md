@@ -42,7 +42,13 @@
 - **TB Part 9 (`2_tb-9`, PDF pp. 1–30):** **COMPLETE!**
   - Maths Unit 6 — Share It · పంచుకుందాం (pp. 226–245, **now complete!**) → `src/data/maths/u6_share.tb.ts` (+ paired `u6_share.ts`)
   - Maths Unit 7 — Let us Measure · మనం కొలుద్దాం (pp. 246–258, partial — continued in TB Part 10) → `src/data/maths/u7_measure.tb.ts` (+ paired `u7_measure.ts`)
-- **TB Parts 10–12:** Pending upload (Maths Magic – 2 Units 7–9 + Mind Map p. 324)
+- **TB Part 10 (`2_tb-10`, PDF pp. 1–30):** **COMPLETE!**
+  - Maths Unit 7 — Let us Measure · మనం కొలుద్దాం (pp. 246–271, **now complete!**) → `src/data/maths/u7_measure.tb.ts` (+ paired `u7_measure.ts`)
+  - Maths Unit 8 — Time · కాలం (pp. 272–288, partial — continued in TB Part 11) → `src/data/maths/u8_time.tb.ts` (+ paired `u8_time.ts`)
+- **TB Part 11 (`2_tb-11`, PDF pp. 1–30):** **COMPLETE!**
+  - Maths Unit 8 — Time · కాలం (pp. 272–301, **now complete!**) → `src/data/maths/u8_time.tb.ts` (+ paired `u8_time.ts`)
+  - Maths Unit 9 — Shapes around Us · మన చుట్టూ ఉన్న ఆకారాలు (pp. 302–318, partial — continued in TB Part 12) → `src/data/maths/u9_shapes.tb.ts` (+ paired `u9_shapes.ts`)
+- **TB Part 12:** Pending upload (final Textbook part! Remainder of Unit 9 pp. 319–323 + Maths Mind Map p. 324)
 
 ## Workbooks (7 Parts Total)
 - **WB Parts 1–7:** Pending upload (will align and replace paired practice modules in `src/data/{telugu,english,maths}/*.ts`)
