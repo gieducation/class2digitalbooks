@@ -48,10 +48,45 @@
 - **TB Part 11 (`2_tb-11`, PDF pp. 1–30):** **COMPLETE!**
   - Maths Unit 8 — Time · కాలం (pp. 272–301, **now complete!**) → `src/data/maths/u8_time.tb.ts` (+ paired `u8_time.ts`)
   - Maths Unit 9 — Shapes around Us · మన చుట్టూ ఉన్న ఆకారాలు (pp. 302–318, partial — continued in TB Part 12) → `src/data/maths/u9_shapes.tb.ts` (+ paired `u9_shapes.ts`)
-- **TB Part 12:** Pending upload (final Textbook part! Remainder of Unit 9 pp. 319–323 + Maths Mind Map p. 324)
+- **TB Part 12 (`2_tb-12`, PDF pp. 1–8):** **COMPLETE!** (**All 12/12 Textbook parts complete — Telugu, English & Maths 100%!**)
+  - Maths Unit 9 — Shapes around Us · మన చుట్టూ ఉన్న ఆకారాలు (pp. 302–323, **now complete!**) → `src/data/maths/u9_shapes.tb.ts` (+ paired `u9_shapes.ts`)
+  - Maths Mind Map (p. 324, upright), Multiplication Tables 11–20 (p. 325, noted printed typo `16×4=65` → `64`), Fundamental Duties (Art. 51A) & RTE Act 2009 (p. 326) → `src/data/frontMatter.ts`
 
 ## Workbooks (7 Parts Total)
-- **WB Parts 1–7:** Pending upload (will align and replace paired practice modules in `src/data/{telugu,english,maths}/*.ts`)
+- **WB Part 1 (`2_wb-1`, PDF pp. 1–30):** **COMPLETE!**
+  - Workbook Cover & Front Matter (PDF pp. 1–7) → `wb_cover_spread.jpg` on `cover` in `src/data/frontMatter.ts`
+  - Telugu Lesson 9 — చిచ్చుబుడ్డి (WB pp. 2–6, **complete!**) → `src/data/telugu/lesson09.ts`
+  - Telugu Lesson 10 — అరటిచెట్టు (WB pp. 7–11, **complete!**) → `src/data/telugu/lesson10.ts`
+  - Telugu Lesson 11 — అద్దాల బస్సు (WB pp. 12–16, **complete!**) → `src/data/telugu/lesson11.ts`
+  - Telugu Lesson 12 — కొయ్యగుర్రం (WB pp. 17–21, **complete!**) → `src/data/telugu/lesson12.ts`
+  - Telugu Lesson 13 — మొక్కజొన్న (WB pp. 22–26, **now complete!**; noted printed typo `చ | డ` header on WB p. 23 maze table) → `src/data/telugu/lesson13.ts`
+- **WB Part 2 (`2_wb-2`, PDF pp. 1–30):** **COMPLETE!** (**Telugu లోగిలి – 2 Workbook 100% complete — pp. 1–54!**)
+  - Telugu Lesson 13 completion (WB pp. 25–26) → `src/data/telugu/lesson13.ts`
+  - Telugu Lesson 14 — అమ్మమ్మగారిల్లు (WB pp. 27–31, **complete!**) → `src/data/telugu/lesson14.ts`
+  - Telugu Lesson 15 — పాపనవ్వు (WB pp. 32–36, **complete!**) → `src/data/telugu/lesson15.ts`
+  - Telugu Lesson 16 — ఒత్తులబుట్ట (WB pp. 37–41, **complete!**) → `src/data/telugu/lesson16.ts`
+  - Telugu Lesson 17 — మ్యావ్ మ్యావ్ (WB pp. 42–46, **complete!**) → `src/data/telugu/lesson17.ts`
+  - Telugu Lesson 18 — కాలచక్రం (WB pp. 47–52, **complete!**; noted WB p. 48 Q4 lists two nakshatras) → `src/data/telugu/lesson18.ts`
+  - Telugu Misconception Posters (WB pp. 53–54 — replaced Class 1 posters!) → `src/data/telugu/misconceptions.ts`
+- **WB Part 3 (`2_wb-3`, PDF pp. 1–30):** **COMPLETE!** (**English Blossoms – 2 Workbook pp. 55–84**)
+  - English Blossoms – 2 Workbook Contents (WB p. 55; note printed footer numbering shifts by 1 page vs Contents for Units 3.1/3.2)
+  - Unit 3.1 — Healthy Foods - Healthy Habits (WB pp. 56–62, **complete!**; noted `"tomato"` printed twice on p. 60) → `src/data/english/u3_1_healthy.ts`
+  - Unit 3.2 — Our Friends in Nature + Unit 3 *Let us practise* review (WB pp. 63–72, **complete!**) → `src/data/english/u3_2_nature.ts`
+  - Unit 4.1 — Our Festivals (WB pp. 73–78, **complete!**; verified 11×10 festival word search; noted `"jump"`/`"fly"` box quirk on p. 76 and `DURGAPOOJA` spacing) → `src/data/english/u4_1_festivals.ts`
+  - Unit 4.2 — Ravi's Birthday + Unit 4 *Let us practise* (WB pp. 79–86, **now complete!**) → `src/data/english/u4_2_birthday.ts`
+- **WB Part 4 (`2_wb-4`, PDF pp. 1–30):** **COMPLETE!** (**English Blossoms – 2 Workbook pp. 85–114**)
+  - Unit 4 *Let us practise* (WB pp. 85–86) → `src/data/english/u4_2_birthday.ts`
+  - Unit 5.1 — My Grandpa's Village (WB pp. 87–93, **complete!**) → `src/data/english/u5_1_village.ts`
+  - Unit 5.2 — Our Helpers + Unit 5 *Let us practise* (WB pp. 94–101, **complete!**; verified 9×10 helper word search) → `src/data/english/u5_2_helpers.ts`
+  - Unit 6.1 — Our Fair (WB pp. 102–107, **complete!**) → `src/data/english/u6_1_fair.ts`
+  - Unit 6.2 — Wheels on the Bus... + Unit 6 *Let us practise* + Fun Time (WB pp. 108–120, **now complete!**; cropped `wb_u6_2_bicycle.jpg` & `wb_en_fun_animals.jpg`; noted printed clue `"yellow"` for green-and-white train on p. 110 vs yellow auto on p. 116) → `src/data/english/u6_2_wheels.ts`
+- **WB Part 5 (`2_wb-5`, PDF pp. 1–30):** **COMPLETE!** (**English Blossoms – 2 Workbook 100% complete — pp. 55–120! Maths Magic – 2 Workbook started — pp. 121–144!**)
+  - Unit 6 *Let us practise* (WB pp. 115–116) + Fun Time overlapping animals colouring (WB p. 120) → `src/data/english/u6_2_wheels.ts`
+  - English Misconception Posters (WB pp. 117–119 — replaced Class 1 posters; noted printed sum `95.15%` on p. 117 and bar-estimated A/C/D or B/C values on pp. 118–119) → `src/data/english/misconceptions.ts`
+  - Maths Magic – 2 Workbook Contents (WB p. 121)
+  - Maths Unit 4 — Play with Numbers (WB pp. 122–134, **complete!** — WS 1–12 + Self Assessment) → `src/data/maths/u4_numbers.ts`
+  - Maths Unit 5 — How Many Times? (WB pp. 135–144, **partial** — WS 1–10, continued in WB Part 6; noted Telugu header typo on p. 137, Telugu prompt typo on p. 142, and Sub Topic banner typo on p. 143) → `src/data/maths/u5_multiply.ts`
+- **WB Parts 6–7:** Pending upload (Maths Magic – 2 Units 5–9 + Misconception Posters, pp. 145–184)
 
 ## Notes
 - Raw PDFs are deleted immediately after cropping so the app stays lightweight (zero `.pdf` files stored).

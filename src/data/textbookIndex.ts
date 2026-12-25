@@ -26,7 +26,7 @@ import {maU9ShapesTb} from './maths/u9_shapes.tb';
 
 /**
  * Central registry linking each Class 2 Workbook lesson ID to its interactive Textbook module.
- * Currently registered: Telugu లోగిలి – 2 (100%) + English Blossoms – 2 (100%) + Maths Units 4–8 (complete) + Unit 9 (pp. 302–318 partial).
+ * Currently registered: Telugu లోగిలి – 2 (100%) + English Blossoms – 2 (100%) + Maths Magic – 2 (100%, Units 4–9 complete!).
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [lesson09Tb.id]: lesson09Tb,

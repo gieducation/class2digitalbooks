@@ -41,6 +41,8 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     title: '2వ తరగతి · సెమిస్టర్ – 2 (పాఠ్యపుస్తకం & వర్క్‌బుక్)',
     subtitle: 'తెలుగు లోగిలి – 2 · English – Blossoms – 2 · Maths Magic – 2',
     image: '/images/textbook/front/tb_cover_spread.jpg',
+    secondaryImage: '/images/workbook/front/wb_cover_spread.jpg',
+    secondaryCaption: '2వ తరగతి · సెమిస్టర్ – 2 వర్క్‌బుక్ (సాధన) ముఖచిత్రం — తెలుగు (1–54) · English (55–120) · Maths (121–184)',
     paragraphs: [
       'ఆంధ్రప్రదేశ్ ప్రభుత్వ పాఠశాల విద్యాశాఖ — సమగ్ర శిక్ష & SCERT AP (LEAP) 2వ తరగతి సెమిస్టర్ 2 పాఠ్యపుస్తకం మరియు అభ్యసన పత్రిక (వర్క్‌బుక్) ఆధారంగా రూపొందించబడింది.',
       'ప్రతి సబ్జెక్టులో పాఠ్యపుస్తకం (Read & Listen) మరియు వర్క్‌బుక్ (Play & Practice) రెండింటినీ కలిపి, ఇంటర్నెట్ లేకుండానే (Offline) ఆడుతూ నేర్చుకునేలా పొందుపరచబడ్డాయి.',
@@ -704,7 +706,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'Maths Contents',
     emoji: '📑',
     title: 'Maths Magic · గణితంతో గమ్మత్తు (Class 2 · Semester 2)',
-    subtitle: 'Pages 149–324 · Tap an available unit to open',
+    subtitle: 'Pages 149–326 · Maths Magic – 2 Complete! Tap a unit to open',
     speakLang: 'en-IN',
     indexRows: [
       {sno: '4.', title: 'Play with Numbers · సంఖ్యలతో ఆడుకుందాం', focus: 'Hundreds, 3-digit numbers', month: 'Nov, Dec', page: '150–187', lessonId: 'ma-u4'},
@@ -713,7 +715,9 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {sno: '7.', title: 'Let us Measure · మనం కొలుద్దాం', focus: 'Length, weight, capacity', month: 'February', page: '246–271', lessonId: 'ma-u7'},
       {sno: '8.', title: 'Time · కాలం', focus: 'Clock, days & months', month: 'Feb, Mar', page: '272–301', lessonId: 'ma-u8'},
       {sno: '9.', title: 'Shapes around us · మన చుట్టూ ఉన్న ఆకారాలు', focus: '2D & 3D shapes', month: 'March', page: '302–323', lessonId: 'ma-u9'},
-      {sno: '◆', title: 'Mind Map · భావనా పటం', focus: 'Review', page: '324'},
+      {sno: '◆', title: 'Mind Map · భావనా పటం', focus: 'Review (CG-8)', page: '324'},
+      {sno: '◆', title: 'Multiplication Tables · గుణకార పట్టికలు (11–20)', focus: 'Reference Chart', page: '325'},
+      {sno: '◆', title: 'Fundamental Duties & RTE Act, 2009', focus: 'Constitution & Rights', page: '326'},
     ],
     indexNote: 'Teacher Corner QR: B2J3Q8 · Student Corner QR: G5A1W8 · Maths Magic – 2 (AP SCERT Bilingual Edition).',
   },
@@ -722,19 +726,131 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'Maths NIPUN',
     emoji: '🎯',
     title: 'NIPUN Lakshyas — Class 2 Maths',
-    subtitle: 'Maths Magic – 2 (Upcoming)',
+    subtitle: 'Maths Magic – 2 · Sem 2 Goals (CG-8)',
     paragraphs: [
-      'Class 2 Maths NIPUN Lakshyas and NEP goals will be populated from the Maths front matter PDF.',
+      'Children develop mathematical understanding and abilities to recognise the world through quantities, shapes, and measures (CG-8).',
     ],
   },
   {
     id: 'ma-mindmap',
     label: 'Maths Mind Map',
     emoji: '🧠',
-    title: 'Mind Map — Class 2 Maths Magic',
-    subtitle: 'Semester 2 (Upcoming)',
-    paragraphs: [
-      'The Class 2 Maths Mind Map will be populated once the final Maths PDF part is uploaded.',
+    title: 'Mind Map — Class 2 Maths Magic (p. 324)',
+    subtitle: 'Semester 2 · Chapters 4–9, Curricular Goal CG-8 & Five Domains',
+    image: '/images/textbook/maths/back/ma_mindmap.jpg',
+    speakLang: 'en-IN',
+    groupedBullets: [
+      {
+        group: 'Curricular Goal CG-8',
+        items: [
+          'Children develop mathematical understanding and abilities to recognise the world through quantities, shapes, and measures.',
+        ],
+      },
+      {
+        group: 'Five Developmental Domains',
+        items: [
+          'Physical Domain · Cognitive Domain (implicit across outcomes) · Socio Emotional–Ethical Domain · Language–Literacy Domain · Aesthetic–Cultural Domain',
+        ],
+      },
+      {
+        group: 'Chapter 4 — Play with Numbers',
+        items: [
+          'Know the formation of 100 and count in hundreds up to 900.',
+          'Say place and face values of digits in a 3-digit number.',
+          'Write numbers in expanded and short form; arrange ascending/descending and compare with symbols.',
+        ],
+      },
+      {
+        group: 'Chapter 5 — How many Times?',
+        items: [
+          'Count in equal groups; recognise multiplication as repeated addition.',
+          'Construct tables 1–5 and 10; skip counting & table patterns.',
+          'Convert multiplication sentences to addition/picture representations and vice versa.',
+        ],
+      },
+      {
+        group: 'Chapter 6 — Division',
+        items: [
+          'Understand division as repeated subtraction and use the ÷ symbol.',
+          'Perform division for numbers up to 20 with divisors less than 5 and apply to real life.',
+        ],
+      },
+      {
+        group: 'Chapter 7 — Measurements',
+        items: [
+          'Measure and compare length with non-standard units; see the need for standard blocks/sticks.',
+          'Compare vessel capacity (more/less liquid) and order objects from lighter to heavier.',
+        ],
+      },
+      {
+        group: 'Chapter 8 — Time',
+        items: [
+          'Understand the seasons and write seasons & months in order.',
+          'Read and draw clock hours and understand directions (North, South, East, West).',
+        ],
+      },
+      {
+        group: 'Chapter 9 — Shapes Around Us',
+        items: [
+          'Identify 3D shapes in real objects and 2D shapes formed by tracing 3D objects.',
+          'Make 3D objects from 2D shapes and identify/extend shape, colour, number & alphabet patterns.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ma-tables',
+    label: 'Tables 11–20',
+    emoji: '✖️',
+    title: 'Multiplication Tables · గుణకార పట్టికలు (11–20 · p. 325)',
+    subtitle: 'Class 2 Maths Magic Back Reference Chart',
+    image: '/images/textbook/maths/back/tables_11_20.jpg',
+    speakLang: 'en-IN',
+    bullets: [
+      {
+        heading: 'Correction Note',
+        text: 'The printed chart on page 325 has a small typo at 16 × 4 = 65. The correct value is 16 × 4 = 64.',
+      },
+    ],
+  },
+  {
+    id: 'duties-rte',
+    label: 'Duties & RTE',
+    emoji: '🇮🇳',
+    title: 'Fundamental Duties & RTE Act, 2009 (p. 326)',
+    subtitle: 'Constitution of India, Part IV A (Article 51A) & Right to Education',
+    speakLang: 'en-IN',
+    groupedBullets: [
+      {
+        group: 'Fundamental Duties — Article 51A (It shall be the duty of every citizen of India)',
+        items: [
+          '(a) To abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem;',
+          '(b) To cherish and follow the noble ideals which inspired our national struggle for freedom;',
+          '(c) To uphold and protect the sovereignty, unity and integrity of India;',
+          '(d) To defend the country and render national service when called upon to do so;',
+          '(e) To promote harmony and the spirit of common brotherhood amongst all the people of India transcending religious, linguistic and regional or sectional diversities; to renounce practices derogatory to the dignity of women;',
+          '(f) To value and preserve the rich heritage of our composite culture;',
+          '(g) To protect and improve the natural environment including forests, lakes, rivers and wild life, and to have compassion for living creatures;',
+          '(h) To develop the scientific temper, humanism and the spirit of inquiry and reform;',
+          '(i) To safeguard public property and to abjure violence;',
+          '(j) To strive towards excellence in all spheres of individual and collective activity so that the nation constantly rises to higher levels of endeavour and achievement;',
+          '(k) Who is a parent or guardian, to provide opportunities for education to his child or, as the case may be ward between the age of six and fourteen years.',
+        ],
+      },
+      {
+        group: 'Right of Children to Free and Compulsory Education (RTE) Act, 2009 (In force 1 April 2010 in AP)',
+        items: [
+          'Provides free and compulsory education to every child aged 6–14 years.',
+          'Ensure availability of schools within reach of children and improve school infrastructure.',
+          'Enroll children in age-appropriate classes with no admission test, fees, or charges.',
+          'Right to special training to be at par with peers, and facilities for children with special needs.',
+          'No removal of name, repetition, holding back, or expulsion until completion of elementary education.',
+          'No physical punishment or mental harassment; no board exams before completion of elementary education.',
+          'Admission cannot be denied or delayed for lack of transfer/other certificates; children may continue past age 14 to finish elementary school.',
+          'No discrimination against backward or marginalized communities; appoint only eligible teachers.',
+          'Curriculum and evaluation aligned to constitutional values, keeping the child free of fear and anxiety.',
+        ],
+      },
     ],
   },
 ];
