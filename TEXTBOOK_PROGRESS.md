@@ -23,7 +23,26 @@
   - English Unit 4.1 — Our Festivals (pp. 90–99) → `src/data/english/u4_1_festivals.tb.ts` (+ paired `u4_1_festivals.ts`)
   - English Unit 4.2 — Ravi's Birthday (pp. 100–107) → `src/data/english/u4_2_birthday.tb.ts` (+ paired `u4_2_birthday.ts`)
   - English Unit 5.1 — My Grandpa's Village (p. 108, partial — continued in TB Part 5) → `src/data/english/u5_1_village.tb.ts` (+ paired `u5_1_village.ts`)
-- **TB Parts 5–12:** Pending upload (English Unit 5.1 pp. 109–118, Units 5.2–6.2 + Mind Map, Maths Magic – 2)
+- **TB Part 5 (`2_tb-5`, PDF pp. 1–30):** **COMPLETE!**
+  - English Unit 5.1 — My Grandpa's Village (pp. 108–118, **now complete!**) → `src/data/english/u5_1_village.tb.ts` (+ paired `u5_1_village.ts`)
+  - English Unit 5.2 — Our Helpers (pp. 119–127) → `src/data/english/u5_2_helpers.tb.ts` (+ paired `u5_2_helpers.ts`)
+  - English Unit 6.1 — Our Fair (pp. 128–136) → `src/data/english/u6_1_fair.tb.ts` (+ paired `u6_1_fair.ts`)
+  - English Unit 6.2 — Wheels on the bus... (pp. 137–138, partial — continued in TB Part 6) → `src/data/english/u6_2_wheels.tb.ts` (+ paired `u6_2_wheels.ts`)
+- **TB Part 6 (`2_tb-6`, PDF pp. 1–30):** **COMPLETE!**
+  - English Unit 6.2 — Wheels on the bus... (pp. 137–147, **now complete!**) → `src/data/english/u6_2_wheels.tb.ts` (+ paired `u6_2_wheels.ts`)
+  - English Mind Map (p. 148) → `src/data/frontMatter.ts` (**English Blossoms – 2 100% complete!**)
+  - Maths Magic – 2 (గణితంతో గమ్మత్తు) Contents (p. 149) → `src/data/frontMatter.ts`
+  - Maths Unit 4 — Play with Numbers · సంఖ్యలతో ఆడుకుందాం (pp. 150–168, partial — continued in TB Part 7) → `src/data/maths/u4_numbers.tb.ts` (+ paired `u4_numbers.ts`)
+- **TB Part 7 (`2_tb-7`, PDF pp. 1–30):** **COMPLETE!**
+  - Maths Unit 4 — Play with Numbers · సంఖ్యలతో ఆడుకుందాం (pp. 150–187, **now complete!**) → `src/data/maths/u4_numbers.tb.ts` (+ paired `u4_numbers.ts`)
+  - Maths Unit 5 — How Many Times? · ఎన్ని రెట్లు? (pp. 188–198, partial — continued in TB Part 8) → `src/data/maths/u5_multiply.tb.ts` (+ paired `u5_multiply.ts`)
+- **TB Part 8 (`2_tb-8`, PDF pp. 1–30):** **COMPLETE!**
+  - Maths Unit 5 — How Many Times? · ఎన్ని రెట్లు? (pp. 188–225, **now complete!**) → `src/data/maths/u5_multiply.tb.ts` (+ paired `u5_multiply.ts`)
+  - Maths Unit 6 — Share It · పంచుకుందాం (pp. 226–228, partial — continued in TB Part 9) → `src/data/maths/u6_share.tb.ts` (+ paired `u6_share.ts`)
+- **TB Part 9 (`2_tb-9`, PDF pp. 1–30):** **COMPLETE!**
+  - Maths Unit 6 — Share It · పంచుకుందాం (pp. 226–245, **now complete!**) → `src/data/maths/u6_share.tb.ts` (+ paired `u6_share.ts`)
+  - Maths Unit 7 — Let us Measure · మనం కొలుద్దాం (pp. 246–258, partial — continued in TB Part 10) → `src/data/maths/u7_measure.tb.ts` (+ paired `u7_measure.ts`)
+- **TB Parts 10–12:** Pending upload (Maths Magic – 2 Units 7–9 + Mind Map p. 324)
 
 ## Workbooks (7 Parts Total)
 - **WB Parts 1–7:** Pending upload (will align and replace paired practice modules in `src/data/{telugu,english,maths}/*.ts`)

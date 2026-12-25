@@ -3,13 +3,15 @@ import {enU3_2Nature} from './u3_2_nature';
 import {enU4_1Festivals} from './u4_1_festivals';
 import {enU4_2Birthday} from './u4_2_birthday';
 import {enU5_1Village} from './u5_1_village';
+import {enU5_2Helpers} from './u5_2_helpers';
+import {enU6_1Fair} from './u6_1_fair';
+import {enU6_2Wheels} from './u6_2_wheels';
 import {ENGLISH_MISCONCEPTIONS} from './misconceptions';
 import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 2 Semester 2 — English (Blossoms – 2)
- * Completed: TB Part 3 (Front Matter + Unit 3.1) + TB Part 4 (Units 3.2, 4.1, 4.2 + Unit 5.1 p. 108 partial).
- * Remaining pages (Unit 5.1 pp. 109–118, Units 5.2–6.2 + Mind Map) continue in TB Part 5+.
+ * Completed: TB Parts 3–6 (Units 3.1–6.2 + Mind Map p. 148 — English 100% complete!).
  */
 export const ENGLISH_LESSONS: UnitLesson[] = [
   enU3_1Healthy,
@@ -17,6 +19,9 @@ export const ENGLISH_LESSONS: UnitLesson[] = [
   enU4_1Festivals,
   enU4_2Birthday,
   enU5_1Village,
+  enU5_2Helpers,
+  enU6_1Fair,
+  enU6_2Wheels,
 ];
 
 export {ENGLISH_MISCONCEPTIONS};

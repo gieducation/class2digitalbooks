@@ -1,0 +1,103 @@
+import {UnitLesson} from '../../types/curriculum';
+
+export const maU7Measure: UnitLesson = {
+  id: 'ma-u7',
+  subject: 'maths',
+  number: 'Unit 7',
+  title: 'Let us Measure · మనం కొలుద్దాం',
+  subtitle: 'Length, blocks & heavy vs light (pp. 246–258)',
+  month: 'February',
+  pages: 'pp. 246–271',
+  focusBadge: '📏 · Measure',
+  lang: 'en-IN',
+  steps: [
+    {
+      id: 'sort-weight',
+      label: 'Light vs Heavy',
+      emoji: '⚖️',
+      block: {
+        type: 'sort',
+        title: 'Sort Light (L) and Heavy (H) Objects (pp. 256–258)',
+        instruction: 'Place each object from the pairs into Light or Heavy.',
+        buckets: [
+          {id: 'light', label: '🪶 Light (L) · తేలిక'},
+          {id: 'heavy', label: '🏋️ Heavy (H) · బరువు'},
+        ],
+        items: [
+          {id: 'w1', label: 'Pumpkin', emoji: '🎃', bucketId: 'heavy'},
+          {id: 'w2', label: 'Potato', emoji: '🥔', bucketId: 'light'},
+          {id: 'w3', label: 'Watermelon', emoji: '🍉', bucketId: 'heavy'},
+          {id: 'w4', label: 'Pomegranate', emoji: '🍎', bucketId: 'light'},
+          {id: 'w5', label: 'Coconut', emoji: '🥥', bucketId: 'heavy'},
+          {id: 'w6', label: 'Mango', emoji: '🥭', bucketId: 'light'},
+          {id: 'w7', label: 'School bag', emoji: '🎒', bucketId: 'heavy'},
+          {id: 'w8', label: 'Pencil', emoji: '✏️', bucketId: 'light'},
+        ],
+      },
+    },
+    {
+      id: 'measure-quiz',
+      label: 'Measure Quiz',
+      emoji: '📏',
+      block: {
+        type: 'quiz',
+        title: 'Length & Weight Quiz (pp. 246–258)',
+        instruction: 'Choose the best answer using what you saw in the pictures.',
+        questions: [
+          {
+            id: 'm1',
+            prompt: 'Why did the boy get 10 cubits and the girl get 12 cubits for the same rope?',
+            emoji: '🪢',
+            options: [
+              'Their arm sizes (cubits) are different',
+              'The rope grew longer',
+              'They counted backwards',
+            ],
+            correctIndex: 0,
+            explanation: 'Non-standard body parts vary in size, so we need a standard unit (like the same stick).',
+          },
+          {
+            id: 'm2',
+            prompt: 'On the 1–9 grid (p. 252), how many boxes long is the middle green crayon?',
+            emoji: '🖍️',
+            options: ['4 boxes', '6 boxes', '8 boxes'],
+            correctIndex: 2,
+            explanation: 'Red = 4 boxes, pink = 6 boxes, and green = 8 boxes.',
+          },
+          {
+            id: 'm3',
+            prompt: 'On the 1–9 grid (p. 252), how many boxes long is the top red crayon?',
+            emoji: '🖍️',
+            options: ['4 boxes', '6 boxes', '8 boxes'],
+            correctIndex: 0,
+            explanation: 'The top red crayon tip stops right at box 4.',
+          },
+          {
+            id: 'm4',
+            prompt: 'In the toy block tower (p. 250), about how many blocks tall is the monkey?',
+            emoji: '🐒',
+            options: ['2 blocks', '5 blocks', '9 blocks'],
+            correctIndex: 0,
+            explanation: 'The monkey sits beside the bottom 2 blocks (green and red).',
+          },
+          {
+            id: 'm5',
+            prompt: 'Which object is the heaviest among: banana, bucket, crayons box?',
+            emoji: '🪣',
+            options: ['Banana', 'Bucket', 'Crayons box'],
+            correctIndex: 1,
+            explanation: 'A bucket is heavier than a banana or a small crayons box.',
+          },
+          {
+            id: 'm6',
+            prompt: 'Which fruit is lighter: apple or jackfruit?',
+            emoji: '🍎',
+            options: ['Apple', 'Jackfruit', 'Both are equal'],
+            correctIndex: 0,
+            explanation: 'An apple is much lighter than a large jackfruit.',
+          },
+        ],
+      },
+    },
+  ],
+};

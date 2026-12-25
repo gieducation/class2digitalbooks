@@ -574,9 +574,9 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {sno: '4.1', title: 'Our Festivals', focus: 'Unit 4 · Our Celebrations', month: 'December', page: '90–99', lessonId: 'en-u4-1'},
       {sno: '4.2', title: "Ravi's Birthday", focus: 'Unit 4 · Our Celebrations', month: 'December', page: '100–107', lessonId: 'en-u4-2'},
       {sno: '5.1', title: "My Grandpa's Village", focus: 'Unit 5 · Our Community and People', month: 'December', page: '108–118', lessonId: 'en-u5-1'},
-      {sno: '5.2', title: 'Our Helpers', focus: 'Unit 5 · Our Community and People', month: 'January', page: '119–127'},
-      {sno: '6.1', title: 'Our Fair', focus: 'Unit 6 · Things and Vehicles', month: 'February', page: '128–136'},
-      {sno: '6.2', title: 'Wheels on the Bus...', focus: 'Unit 6 · Things and Vehicles', month: 'February', page: '137–147'},
+      {sno: '5.2', title: 'Our Helpers', focus: 'Unit 5 · Our Community and People', month: 'January', page: '119–127', lessonId: 'en-u5-2'},
+      {sno: '6.1', title: 'Our Fair', focus: 'Unit 6 · Things and Vehicles', month: 'February', page: '128–136', lessonId: 'en-u6-1'},
+      {sno: '6.2', title: 'Wheels on the Bus...', focus: 'Unit 6 · Things and Vehicles', month: 'February', page: '137–147', lessonId: 'en-u6-2'},
       {sno: '◆', title: 'Revision & Mind Map', focus: 'Review', month: 'Mar & Apr', page: '148'},
     ],
     indexNote: 'Teacher Corner QR: S2N1R4 · Student Corner QR: P2Q6F7 · Blossoms-2 Semester-2 Reader (AP SCERT).',
@@ -643,21 +643,79 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     id: 'en-mindmap',
     label: 'English Mind Map',
     emoji: '🧠',
-    title: 'Mind Map — Blossoms-2 English',
-    subtitle: 'Semester 2 · Page 148 (Upcoming)',
-    paragraphs: [
-      'The Class 2 English Mind Map will be added when the final English textbook PDF part (page 148) is uploaded.',
+    title: 'Mind Map — Blossoms-2 English (Page 148)',
+    subtitle: 'Language Development · Complete Semester 2 Overview',
+    image: '/images/textbook/english/back/en_mindmap.jpg',
+    speakLang: 'en-IN',
+    groupedBullets: [
+      {
+        group: 'Oral Language & Communication',
+        items: [
+          'Converse fluently in day-to-day situations',
+          'Follow complex oral instructions (3–4 steps)',
+          'Give clear oral instructions to others',
+          'Use appropriate vocabulary in conversations',
+        ],
+      },
+      {
+        group: 'Creative & Aesthetic Expression (Songs, Rhymes, Art)',
+        items: [
+          'Appreciate poems, songs, and stories',
+          'Create short poems, songs, and stories',
+          'Express ideas and emotions through art, drama, and storytelling',
+        ],
+      },
+      {
+        group: 'Reading Skills',
+        items: [
+          'Read short stories and passages with accuracy and fluency',
+          'Use proper pauses and voice modulation',
+          'Identify characters, storyline, and author’s idea',
+          'Read and understand poems, short news items, instructions and simple notices',
+        ],
+      },
+      {
+        group: 'Reading Habits & Vocabulary',
+        items: [
+          'Use sufficient vocabulary for daily communication',
+          'Guess meanings of new words using context',
+          "Show interest in reading different types of children's books",
+        ],
+      },
+      {
+        group: 'Writing Skills',
+        items: [
+          'Write a short paragraph on familiar topics',
+          'Narrate short stories with clear beginning, events, and ending',
+          'Use basic punctuation correctly',
+        ],
+      },
+      {
+        group: 'Advanced Phonological Awareness',
+        items: [
+          'Blend and segment phonemes and syllables',
+          'Decode unfamiliar words using known sounds',
+        ],
+      },
     ],
   },
   {
     id: 'ma-index',
     label: 'Maths Contents',
     emoji: '📑',
-    title: 'MATHS – MATHS MAGIC – 2 (Contents)',
-    subtitle: 'Class 2 Semester 2 · Pages 147–322',
-    paragraphs: [
-      'Class 2 Maths – Maths Magic – 2 units will be added as soon as the Maths textbook PDF parts are uploaded.',
+    title: 'Maths Magic · గణితంతో గమ్మత్తు (Class 2 · Semester 2)',
+    subtitle: 'Pages 149–324 · Tap an available unit to open',
+    speakLang: 'en-IN',
+    indexRows: [
+      {sno: '4.', title: 'Play with Numbers · సంఖ్యలతో ఆడుకుందాం', focus: 'Hundreds, 3-digit numbers', month: 'Nov, Dec', page: '150–187', lessonId: 'ma-u4'},
+      {sno: '5.', title: 'How many Times? · ఎన్ని రెట్లు', focus: 'Multiplication basics', month: 'December', page: '188–225', lessonId: 'ma-u5'},
+      {sno: '6.', title: 'Share it · పంచుకుందాం', focus: 'Equal sharing & division', month: 'January', page: '226–245', lessonId: 'ma-u6'},
+      {sno: '7.', title: 'Let us Measure · మనం కొలుద్దాం', focus: 'Length, weight, capacity', month: 'February', page: '246–271', lessonId: 'ma-u7'},
+      {sno: '8.', title: 'Time · కాలం', focus: 'Clock, days & months', month: 'Feb, Mar', page: '272–301'},
+      {sno: '9.', title: 'Shapes around us · మన చుట్టూ ఉన్న ఆకారాలు', focus: '2D & 3D shapes', month: 'March', page: '302–323'},
+      {sno: '◆', title: 'Mind Map · భావనా పటం', focus: 'Review', page: '324'},
     ],
+    indexNote: 'Teacher Corner QR: B2J3Q8 · Student Corner QR: G5A1W8 · Maths Magic – 2 (AP SCERT Bilingual Edition).',
   },
   {
     id: 'ma-nipun',

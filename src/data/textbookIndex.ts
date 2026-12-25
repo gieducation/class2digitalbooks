@@ -14,10 +14,17 @@ import {enU3_2NatureTb} from './english/u3_2_nature.tb';
 import {enU4_1FestivalsTb} from './english/u4_1_festivals.tb';
 import {enU4_2BirthdayTb} from './english/u4_2_birthday.tb';
 import {enU5_1VillageTb} from './english/u5_1_village.tb';
+import {enU5_2HelpersTb} from './english/u5_2_helpers.tb';
+import {enU6_1FairTb} from './english/u6_1_fair.tb';
+import {enU6_2WheelsTb} from './english/u6_2_wheels.tb';
+import {maU4NumbersTb} from './maths/u4_numbers.tb';
+import {maU5MultiplyTb} from './maths/u5_multiply.tb';
+import {maU6ShareTb} from './maths/u6_share.tb';
+import {maU7MeasureTb} from './maths/u7_measure.tb';
 
 /**
  * Central registry linking each Class 2 Workbook lesson ID to its interactive Textbook module.
- * Currently registered: Telugu లోగిలి – 2 (Lessons 9–18, 100%) + English Blossoms – 2 (Units 3.1–4.2 + 5.1 p. 108).
+ * Currently registered: Telugu లోగిలి – 2 (100%) + English Blossoms – 2 (100%) + Maths Units 4–6 (complete) + Unit 7 (pp. 246–258 partial).
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [lesson09Tb.id]: lesson09Tb,
@@ -35,6 +42,13 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [enU4_1FestivalsTb.id]: enU4_1FestivalsTb,
   [enU4_2BirthdayTb.id]: enU4_2BirthdayTb,
   [enU5_1VillageTb.id]: enU5_1VillageTb,
+  [enU5_2HelpersTb.id]: enU5_2HelpersTb,
+  [enU6_1FairTb.id]: enU6_1FairTb,
+  [enU6_2WheelsTb.id]: enU6_2WheelsTb,
+  [maU4NumbersTb.id]: maU4NumbersTb,
+  [maU5MultiplyTb.id]: maU5MultiplyTb,
+  [maU6ShareTb.id]: maU6ShareTb,
+  [maU7MeasureTb.id]: maU7MeasureTb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {
