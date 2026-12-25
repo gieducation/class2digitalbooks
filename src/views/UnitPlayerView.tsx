@@ -21,6 +21,7 @@ import {WordSearchGame} from '../components/games/WordSearchGame';
 import {TextbookPlayer} from '../components/textbook/TextbookPlayer';
 import {playChime, speakText, stopSpeech} from '../lib/audio';
 import {assetUrl} from '../lib/assetUrl';
+import {SUBJECT_THEME} from '../lib/subjectTheme';
 import type {SelfCheckLevel, UnitLesson} from '../types/curriculum';
 import type {TextbookLesson} from '../types/textbook';
 
@@ -52,6 +53,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   );
   const [stepIdx, setStepIdx] = useState(0);
   const [traceWordIdx, setTraceWordIdx] = useState(0);
+  const t = SUBJECT_THEME[lesson.subject];
 
   useEffect(() => {
     stopSpeech();
@@ -116,7 +118,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                       });
                     }
                   }}
-                  className="rounded-2xl border-2 border-[#d4e8db] bg-[#f6fbf7] p-3 text-center hover:border-[#1b7a45] hover:bg-[#e6f4ea] active:scale-[0.98] transition cursor-pointer"
+                  className={`rounded-2xl border-2 p-3 text-center active:scale-[0.98] transition cursor-pointer ${t.tileClass}`}
                 >
                   {c.emoji && <div className="text-2xl mb-1">{c.emoji}</div>}
                   <p className="text-sm font-extrabold text-[#17302b]">{c.title}</p>
@@ -129,7 +131,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             <button
               type="button"
               onClick={completeCurrent}
-              className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
+              className={`w-full rounded-2xl py-3 text-sm font-extrabold active:translate-y-0.5 cursor-pointer ${t.actionBtn}`}
             >
               {isDone ? '✅ పూర్తయింది' : 'అన్నీ చదివాను ⭐'}
             </button>
@@ -160,7 +162,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                 {b.dotWords.map((w, i) => (
                   <span
                     key={i}
-                    className="rounded-xl border border-[#b9dfc6] bg-[#e6f4ea] px-3 py-1 text-base font-extrabold text-[#1b7a45]"
+                    className={`rounded-xl border px-3 py-1 text-base font-extrabold ${t.chipClass}`}
                   >
                     {w}
                   </span>
@@ -396,13 +398,13 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#c6e0cf] bg-white px-3 py-2 text-sm font-bold text-[#1b7a45] hover:bg-[#e6f4ea] cursor-pointer"
+          className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-bold cursor-pointer ${t.backBtn}`}
         >
           <ArrowLeft className="h-4 w-4" />
           <span>పాఠాలు</span>
         </button>
         <div className="text-right min-w-0">
-          <p className="text-[11px] font-extrabold text-[#1b7a45]">
+          <p className={`text-[11px] font-extrabold ${t.accentText}`}>
             {lesson.number} · {mode === 'tb' && textbookLesson ? textbookLesson.pages : lesson.pages}
           </p>
           <h2 className="text-base font-extrabold text-[#17302b] truncate">{lesson.title}</h2>
@@ -414,7 +416,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         <div
           role="tablist"
           aria-label="పాఠ్యపుస్తకం / వర్క్‌బుక్"
-          className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#cde3d5] bg-[#eef6f1] p-1.5"
+          className={`grid grid-cols-2 gap-1.5 rounded-2xl border p-1.5 ${t.switcherTray}`}
         >
           <button
             type="button"
@@ -425,9 +427,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               playChime('tap');
             }}
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
-              mode === 'tb'
-                ? 'bg-[#2466a8] text-white shadow-sm'
-                : 'text-[#2c4f6e] hover:bg-white/70'
+              mode === 'tb' ? t.tabActive : t.tabInactive
             }`}
           >
             <BookOpen className="h-4 w-4 shrink-0" />
@@ -442,9 +442,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               playChime('tap');
             }}
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
-              mode === 'wb'
-                ? 'bg-[#1b7a45] text-white shadow-sm'
-                : 'text-[#2b5240] hover:bg-white/70'
+              mode === 'wb' ? t.tabActive : t.tabInactive
             }`}
           >
             <PencilLine className="h-4 w-4 shrink-0" />
@@ -482,11 +480,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                     playChime('tap');
                   }}
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition whitespace-nowrap cursor-pointer ${
-                    active
-                      ? 'bg-[#1b7a45] text-white shadow-sm'
-                      : done
-                        ? 'border-2 border-[#7ac796] bg-[#e6f4ea] text-[#1b7a45]'
-                        : 'border border-[#cbe4d4] bg-white text-[#2f4d3f] hover:bg-[#f1faf4]'
+                    active ? t.pillActive : done ? t.pillDone : t.pillIdle
                   }`}
                 >
                   <span>{done ? '⭐' : s.emoji}</span>
@@ -497,10 +491,10 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           </div>
 
           {/* Active Game Card */}
-          <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 sm:p-5 shadow-[0_3px_14px_rgba(27,122,69,0.08)]">
+          <section className={`rounded-[24px] border-2 p-4 sm:p-5 ${t.frameClass}`}>
             {renderBlock()}
 
-            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6f0ea] pt-3.5">
+            <div className={`mt-5 flex items-center justify-between gap-2 border-t pt-3.5 ${t.frameDivider}`}>
               <span className="text-xs font-bold text-[#4f6a5c]">
                 {stepIdx + 1} / {lesson.steps.length} {isDone ? '· ⭐ పూర్తి' : ''}
               </span>

@@ -9,13 +9,6 @@ interface MisconceptionsViewProps {
   onBack: () => void;
 }
 
-const FILTERS: {id: SubjectId | 'all'; label: string}[] = [
-  {id: 'all', label: 'అన్నీ (8)'},
-  {id: 'telugu', label: '📖 తెలుగు (3)'},
-  {id: 'english', label: '🔤 ఇంగ్లీష్ (2)'},
-  {id: 'maths', label: '🔢 గణితం (3)'},
-];
-
 export const MisconceptionsView: React.FC<MisconceptionsViewProps> = ({
   posters,
   initialFilter = 'all',
@@ -23,6 +16,13 @@ export const MisconceptionsView: React.FC<MisconceptionsViewProps> = ({
 }) => {
   const [filter, setFilter] = useState<SubjectId | 'all'>(initialFilter);
   const shown = filter === 'all' ? posters : posters.filter((p) => p.subject === filter);
+  const count = (id: SubjectId) => posters.filter((p) => p.subject === id).length;
+  const FILTERS: {id: SubjectId | 'all'; label: string}[] = [
+    {id: 'all', label: `అన్నీ (${posters.length})`},
+    {id: 'telugu', label: `📖 తెలుగు (${count('telugu')})`},
+    {id: 'english', label: `🔤 ఇంగ్లీష్ (${count('english')})`},
+    {id: 'maths', label: `🔢 గణితం (${count('maths')})`},
+  ];
 
   return (
     <div className="space-y-4">
@@ -48,7 +48,7 @@ export const MisconceptionsView: React.FC<MisconceptionsViewProps> = ({
             onClick={() => setFilter(f.id)}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-extrabold whitespace-nowrap cursor-pointer transition ${
               filter === f.id
-                ? 'bg-[#c42a60] text-white shadow-sm'
+                ? 'border-2 border-[#e59bb6] bg-[#ffe4ed] text-[#a92252] shadow-sm'
                 : 'border border-[#f2c6d5] bg-white text-[#c42a60] hover:bg-[#fff0f5]'
             }`}
           >

@@ -1,6 +1,7 @@
 import {BookOpen, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
+import {SUBJECT_THEME} from '../lib/subjectTheme';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
 
 interface SubjectHubViewProps {
@@ -15,31 +16,65 @@ interface SubjectHubViewProps {
 
 const META: Record<
   SubjectId,
-  {title: string; subtitle: string; emoji: string; accent: string; posterCount: number; badgeBg: string}
+  {
+    title: string;
+    subtitle: string;
+    emoji: string;
+    heroClass: string;
+    iconBg: string;
+    subtextColor: string;
+    trackBg: string;
+    fillBg: string;
+    starPill: string;
+    posterCount: number;
+    badgeBg: string;
+    quickBtn: string;
+  }
 > = {
   telugu: {
-    title: 'తెలుగు లోగిలి – 1',
+    title: 'తెలుగు లోగిలి – 2',
     subtitle: 'పాఠాలు 9–18 · TB & WB సమీకృతం',
     emoji: '📖',
-    accent: 'from-[#1b7a45] to-[#269658]',
-    posterCount: 3,
-    badgeBg: 'bg-[#e6f4ea] text-[#1b7a45]',
+    heroClass:
+      'border-2 border-[#efc58c] bg-gradient-to-r from-[#fff0db] to-[#ffe3bc] text-[#794411] shadow-[0_5px_0_#e6ba7e]',
+    iconBg: 'bg-[#fff7eb]',
+    subtextColor: 'text-[#794411]/90',
+    trackBg: 'bg-[#e9cda8]',
+    fillBg: 'bg-[#ffc83d]',
+    starPill: 'bg-[#ffc83d] text-[#3c2a00]',
+    posterCount: 2,
+    badgeBg: 'bg-[#fff3dc] text-[#794411]',
+    quickBtn: 'border-[#efc58c] text-[#794411] hover:bg-[#fff0db]',
   },
   english: {
-    title: 'English – Blossoms – 1',
-    subtitle: 'Units 3–6 · Pages 67–134',
+    title: 'English – Blossoms – 2',
+    subtitle: 'Units 3–6 · Pages 65–148',
     emoji: '🔤',
-    accent: 'from-[#2466a8] to-[#3480cb]',
-    posterCount: 2,
-    badgeBg: 'bg-[#e7f2fc] text-[#1f5c99]',
+    heroClass:
+      'border-2 border-[#cbd9e9] bg-gradient-to-r from-white to-[#f0f5fc] text-[#244b83] shadow-[0_4px_0_#c4d3e6]',
+    iconBg: 'bg-[#e2ebf8]',
+    subtextColor: 'text-[#244b83]/90',
+    trackBg: 'bg-[#d8e4f3]',
+    fillBg: 'bg-[#244b83]',
+    starPill: 'bg-[#e2ebf8] text-[#244b83]',
+    posterCount: 3,
+    badgeBg: 'bg-[#e7f2fc] text-[#244b83]',
+    quickBtn: 'border-[#cbd9e9] text-[#244b83] hover:bg-[#eef4fc]',
   },
   maths: {
-    title: 'Maths Magic – 1 (గణితంతో గమ్మత్తు)',
-    subtitle: 'Units 4–9 · Pages 135–196',
+    title: 'Maths Magic – 2 (గణితంతో గమ్మత్తు)',
+    subtitle: 'Units 4–9 · Pages 149–326',
     emoji: '🔢',
-    accent: 'from-[#d43f73] to-[#e45c8a]',
-    posterCount: 3,
-    badgeBg: 'bg-[#fdebf1] text-[#b42c5c]',
+    heroClass:
+      'border-2 border-[#b8d9bf] bg-gradient-to-r from-[#e2f3e4] to-[#d4ebd9] text-[#205d37] shadow-[0_4px_0_#acd0b5]',
+    iconBg: 'bg-[#f0f9f1]',
+    subtextColor: 'text-[#205d37]/90',
+    trackBg: 'bg-[#c5dfcb]',
+    fillBg: 'bg-[#205d37]',
+    starPill: 'bg-[#f0f9f1] text-[#205d37]',
+    posterCount: 5,
+    badgeBg: 'bg-[#e6f4ea] text-[#205d37]',
+    quickBtn: 'border-[#b8d9bf] text-[#205d37] hover:bg-[#e6f4ea]',
   },
 };
 
@@ -60,6 +95,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
 }) => {
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('wb');
   const m = META[subject];
+  const t = SUBJECT_THEME[subject];
   const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
   const totalSteps = lessons.reduce((acc, l) => acc + l.steps.length, 0);
   const doneSteps = lessons.reduce(
@@ -71,22 +107,22 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Subject Hero Header */}
-      <section className={`rounded-[24px] bg-gradient-to-r ${m.accent} p-5 text-white shadow-md`}>
+      <section className={`rounded-[24px] p-5 ${m.heroClass}`}>
         <div className="flex items-center gap-3.5">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl ${m.iconBg}`}>
             {m.emoji}
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-extrabold leading-tight">{m.title}</h2>
-            <p className="text-xs font-medium text-white/90 mt-0.5">{m.subtitle}</p>
+            <p className={`text-xs font-medium mt-0.5 ${m.subtextColor}`}>{m.subtitle}</p>
             <div className="mt-2.5 flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/25">
+              <div className={`h-2 flex-1 overflow-hidden rounded-full ${m.trackBg}`}>
                 <div
-                  className="h-full rounded-full bg-[#ffc83d] transition-all"
+                  className={`h-full rounded-full transition-all ${m.fillBg}`}
                   style={{width: `${pct}%`}}
                 />
               </div>
-              <span className="text-xs font-extrabold whitespace-nowrap tabular-nums">
+              <span className={`rounded-xl px-2.5 py-0.5 text-xs font-extrabold whitespace-nowrap tabular-nums ${m.starPill}`}>
                 {doneSteps}/{totalSteps} ⭐
               </span>
             </div>
@@ -98,7 +134,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
       <div
         role="tablist"
         aria-label="పుస్తక విభాగం"
-        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#cde3d5] bg-[#eef6f1] p-1.5"
+        className={`grid grid-cols-2 gap-1.5 rounded-2xl border p-1.5 ${t.switcherTray}`}
       >
         <button
           type="button"
@@ -106,9 +142,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           aria-selected={hubMode === 'tb'}
           onClick={() => setHubMode('tb')}
           className={`flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
-            hubMode === 'tb'
-              ? 'bg-[#2466a8] text-white shadow-sm'
-              : 'text-[#2c4f6e] hover:bg-white/70'
+            hubMode === 'tb' ? t.tabActive : t.tabInactive
           }`}
         >
           <BookOpen className="h-4 w-4 shrink-0" />
@@ -120,9 +154,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           aria-selected={hubMode === 'wb'}
           onClick={() => setHubMode('wb')}
           className={`flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
-            hubMode === 'wb'
-              ? 'bg-[#1b7a45] text-white shadow-sm'
-              : 'text-[#2b5240] hover:bg-white/70'
+            hubMode === 'wb' ? t.tabActive : t.tabInactive
           }`}
         >
           <PencilLine className="h-4 w-4 shrink-0" />
@@ -147,7 +179,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               key={item.id}
               type="button"
               onClick={() => onOpenFrontMatter(item.id)}
-              className="flex flex-col items-center justify-center gap-1 rounded-2xl border border-[#d4e8db] bg-white px-2 py-2.5 text-center text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
+              className={`flex flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-2 py-2.5 text-center text-xs font-extrabold transition cursor-pointer ${m.quickBtn}`}
             >
               <span className="text-lg">{item.emoji}</span>
               <span className="leading-tight whitespace-nowrap">{item.label}</span>
@@ -168,7 +200,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               key={item.id}
               type="button"
               onClick={() => onOpenFrontMatter(item.id)}
-              className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl border border-[#b9d7f5] bg-white px-2 py-2.5 text-[11px] sm:text-xs font-extrabold text-[#1d5a99] hover:bg-[#e7f2fc] transition cursor-pointer"
+              className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-2xl border bg-white px-2 py-2.5 text-[11px] sm:text-xs font-extrabold transition cursor-pointer ${m.quickBtn}`}
             >
               <span className="text-base">{item.emoji}</span>
               <span className="whitespace-nowrap">{item.label}</span>
@@ -189,7 +221,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               key={item.id}
               type="button"
               onClick={() => onOpenFrontMatter(item.id)}
-              className="flex items-center justify-center gap-2 rounded-2xl border border-[#f2c6d5] bg-white px-3 py-2.5 text-xs font-extrabold text-[#b42c5c] hover:bg-[#fdebf1] transition cursor-pointer"
+              className={`flex items-center justify-center gap-2 rounded-2xl border bg-white px-3 py-2.5 text-xs font-extrabold transition cursor-pointer ${m.quickBtn}`}
             >
               <span className="text-base">{item.emoji}</span>
               <span className="whitespace-nowrap">{item.label}</span>
@@ -229,20 +261,16 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               key={lesson.id}
               type="button"
               onClick={() => onSelectLesson(lesson, openMode)}
-              className={`group text-left flex flex-col justify-between rounded-[22px] border-2 bg-white p-4 shadow-[0_3px_12px_rgba(27,122,69,0.08)] hover:-translate-y-0.5 transition cursor-pointer ${
-                hubMode === 'tb' && tbLesson
-                  ? 'border-[#b9d7f5] hover:border-[#2466a8]'
-                  : 'border-[#cbe4d4] hover:border-[#1b7a45]'
-              }`}
+              className={`group text-left flex flex-col justify-between rounded-[22px] border-2 p-4 hover:-translate-y-0.5 transition cursor-pointer ${t.cardClass}`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span className={hubMode === 'tb' && tbLesson ? 'text-[#1f5c99]' : 'text-[#1b7a45]'}>
+                  <span className={t.cardMetaText}>
                     {lesson.number} · {lesson.focusBadge}
                   </span>
                   <span className="text-[#5a7568] whitespace-nowrap">{lesson.month}</span>
                 </div>
-                <h3 className="mt-1.5 text-lg font-extrabold text-[#17302b] leading-snug group-hover:text-[#1b7a45]">
+                <h3 className={`mt-1.5 text-lg font-extrabold text-[#17302b] leading-snug ${t.cardTitleHover}`}>
                   {lesson.title}
                 </h3>
                 <p className="mt-0.5 text-xs text-[#4f6a5c] line-clamp-2">
@@ -250,8 +278,8 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                 </p>
               </div>
 
-              <div className="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-[#e8f2ec] text-[11px] font-extrabold">
-                <span className="text-[#2b5240]">
+              <div className={`mt-3 flex items-center justify-between gap-2 pt-2.5 border-t text-[11px] font-extrabold ${t.cardDivider}`}>
+                <span className={t.cardFootText}>
                   {tbLesson
                     ? tbLesson.partStatus === 'partial'
                       ? 'TB పార్ట్ 1 · WB సిద్ధం'
@@ -261,7 +289,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                 <div className="flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">
                   {level && <span title={level}>{LEVEL_EMOJI[level]}</span>}
                   {hubMode === 'tb' && tbLesson ? (
-                    <span className={isComplete ? 'text-[#1b7a45]' : 'text-[#1f5c99]'}>
+                    <span className={isComplete ? 'text-[#1b7a45]' : t.cardMetaText}>
                       {tbDone}/{tbTotal} 📘
                     </span>
                   ) : (

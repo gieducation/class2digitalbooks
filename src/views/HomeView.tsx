@@ -378,9 +378,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             📖
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-extrabold leading-tight">తెలుగు లోగిలి – 1</p>
+            <p className="text-lg font-extrabold leading-tight">తెలుగు లోగిలి – 2</p>
             <p className="text-xs font-medium text-[#794411] mt-0.5">
-              పాఠాలు 9–18 · {subjectStats.telugu.lessons} పాఠాలు · 3 అపోహల పోస్టర్లు
+              పాఠాలు 9–18 · {subjectStats.telugu.lessons} పాఠాలు · 2 అపోహల పోస్టర్లు
             </p>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#e9cda8]">
               <div
@@ -411,7 +411,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-extrabold leading-tight">English – Blossoms</p>
-              <p className="text-xs text-[#244b83] mt-0.5">Units 3–6 · 2 Posters</p>
+              <p className="text-xs text-[#244b83] mt-0.5">Units 3–6 · 3 Posters</p>
               <p className="text-[11px] font-bold text-[#244b83] mt-1">
                 {subjectStats.english.done}/{subjectStats.english.total} ⭐
               </p>
@@ -434,7 +434,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-base font-extrabold leading-tight">గణితం (Maths Magic)</p>
-              <p className="text-xs text-[#205d37] mt-0.5">Units 4–9 · 3 Posters</p>
+              <p className="text-xs text-[#205d37] mt-0.5">Units 4–9 · 5 Posters</p>
               <p className="text-[11px] font-bold text-[#205d37] mt-1">
                 {subjectStats.maths.done}/{subjectStats.maths.total} ⭐
               </p>
@@ -464,7 +464,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="flex items-center justify-center gap-2 rounded-2xl border-2 border-[#f3c8d7] bg-[#fff5f8] px-3 py-3 text-xs sm:text-sm font-extrabold text-[#c42a60] shadow-sm hover:bg-[#ffe8f0] transition cursor-pointer"
           >
             <span>💡</span>
-            <span>అపోహలు (8 పోస్టర్లు)</span>
+            <span>అపోహలు (10 పోస్టర్లు)</span>
           </button>
         </div>
       </section>

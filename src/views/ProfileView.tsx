@@ -456,9 +456,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         <h3 className="text-sm font-extrabold text-[#17302b]">📊 సబ్జెక్టుల వారీగా ప్రగతి</h3>
         {(
           [
-            {id: 'telugu', label: '📖 తెలుగు లోగిలి – 1', color: 'bg-[#1b7a45]'},
-            {id: 'english', label: '🔤 English – Blossoms', color: 'bg-[#2466a8]'},
-            {id: 'maths', label: '🔢 Maths Magic (గణితం)', color: 'bg-[#d43f73]'},
+            {id: 'telugu', label: '📖 తెలుగు లోగిలి – 2', color: 'bg-[#e6a42b]'},
+            {id: 'english', label: '🔤 English – Blossoms', color: 'bg-[#244b83]'},
+            {id: 'maths', label: '🔢 Maths Magic (గణితం)', color: 'bg-[#205d37]'},
           ] as const
         ).map((s) => {
           const st = subjectStats[s.id];
