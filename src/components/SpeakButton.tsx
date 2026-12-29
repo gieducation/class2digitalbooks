@@ -51,7 +51,7 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
   onToast,
   label,
   size = 'md',
-  showSpeed = false,
+  showSpeed = true,
   audioSrc,
 }) => {
   const sourceId = useId();

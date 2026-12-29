@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Volume2, Square, X} from 'lucide-react';
 import {BRAND} from '../../lib/brand';
-import {speakText, stopSpeech} from '../../lib/audio';
+import {cycleSpeechRate, playChime, speakText, stopSpeech} from '../../lib/audio';
 import {useSpeechState} from '../../hooks/useSpeechState';
 
 type GuidePage = 'home'|'books'|'telugu'|'english'|'maths'|'lesson'|'front-matter'|'misconceptions'|'desageethalu'|'profile';
@@ -103,10 +103,39 @@ export function SuriSubbuGuide({page, onHide}: {page: GuidePage; onHide: () => v
           className="mt-3 w-full rounded-xl border border-[#d9b363] bg-white px-3 py-2 text-sm font-bold text-[#795719]">
           సహాయ చిహ్నాన్ని దాచు
         </button>
-        <button type="button" onClick={() => active ? stopSpeech() : speakText(lines.join('\n\n'), page === 'english' ? 'en-IN' : 'te-IN', undefined, {sourceId:'suri-subbu-guide'})}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#1b7a45] px-4 py-3 font-bold text-white">
-          {active ? <Square size={18}/> : <Volume2 size={20}/>} {active ? 'ఆపండి' : 'విని తెలుసుకోండి'}
-        </button>
+        <div className="mt-3 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              cycleSpeechRate();
+              playChime('tap');
+            }}
+            aria-label={`స్పీడ్ ${speech.rate}x — మార్చడానికి నొక్కండి`}
+            title={`వేగం: ${speech.rate}x — మార్చడానికి నొక్కండి`}
+            className={`shrink-0 rounded-2xl border px-3.5 py-3 text-sm font-extrabold tabular-nums transition active:scale-95 cursor-pointer ${
+              speech.rate === 0.5
+                ? 'border-[#9ec8eb] bg-[#edf6ff] text-[#184f80]'
+                : speech.rate === 1.5
+                  ? 'border-[#f0c766] bg-[#fff8e1] text-[#6e4900]'
+                  : 'border-[#b9dfc6] bg-[#f2fbf5] text-[#145a32]'
+            }`}
+          >
+            {speech.rate}x
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              active
+                ? stopSpeech()
+                : speakText(lines.join('\n\n'), page === 'english' ? 'en-IN' : 'te-IN', undefined, {
+                    sourceId: 'suri-subbu-guide',
+                  })
+            }
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#1b7a45] px-4 py-3 font-bold text-white cursor-pointer"
+          >
+            {active ? <Square size={18} /> : <Volume2 size={20} />} {active ? 'ఆపండి' : 'విని తెలుసుకోండి'}
+          </button>
+        </div>
       </section>
     </div>}
   </>;
