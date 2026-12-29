@@ -1,5 +1,7 @@
 export type SubjectId = 'telugu' | 'english' | 'maths';
 
+export type SemesterId = 'sem1' | 'sem2';
+
 export type SelfCheckLevel = 'stream' | 'mountain' | 'sky';
 
 export type AppLang = 'te-IN' | 'en-IN';
@@ -215,6 +217,7 @@ export interface LessonStep {
 export interface UnitLesson {
   id: string;
   subject: SubjectId;
+  semester?: SemesterId;
   number: string;
   title: string;
   subtitle: string;

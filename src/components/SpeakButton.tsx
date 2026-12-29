@@ -1,7 +1,13 @@
 import {Pause, Play, Volume2} from 'lucide-react';
 import React, {useId} from 'react';
 import {useSpeechState} from '../hooks/useSpeechState';
-import {cycleSpeechRate, isSpeechActiveFor, speakText, type SpeechRate} from '../lib/audio';
+import {
+  cycleSpeechRate,
+  isSpeechActiveFor,
+  playChime,
+  speakText,
+  type SpeechRate,
+} from '../lib/audio';
 
 interface SpeakButtonProps {
   text: string;
@@ -9,26 +15,32 @@ interface SpeakButtonProps {
   onToast?: (msg: string) => void;
   label?: string;
   size?: 'sm' | 'md';
-  /** Show a single compact tap-to-cycle speed button (0.5x / 1x / 1.5x) for poems, guninthalu & long readings. */
+  /** Show a single compact tap-to-cycle speed button (0.5x / 1x / 1.5x) next to the speaker. */
   showSpeed?: boolean;
   /** Optional local MP3 URL for songs/pledges; falls back cleanly to speech synthesis if missing. */
   audioSrc?: string;
 }
 
-const SPEED_META: Record<SpeechRate, {label: string; title: string; className: string}> = {
+const SPEED_META: Record<
+  SpeechRate,
+  {label: string; title: string; toast: string; className: string}
+> = {
   0.5: {
     label: '0.5x',
     title: 'వేగం: నెమ్మది (0.5x) — మార్చడానికి నొక్కండి',
+    toast: '🐢 వేగం: 0.5x (చాలా నెమ్మది)',
     className: 'border-[#9ec8eb] bg-[#edf6ff] text-[#184f80] hover:bg-[#dceeff]',
   },
   1: {
     label: '1x',
     title: 'వేగం: సాధారణం (1x) — మార్చడానికి నొక్కండి',
+    toast: '▶️ వేగం: 1x (పిల్లలకు అనుకూల సాధారణ వేగం)',
     className: 'border-[#b9dfc6] bg-[#f2fbf5] text-[#145a32] hover:bg-[#e1f4e7]',
   },
   1.5: {
     label: '1.5x',
     title: 'వేగం: వేగం (1.5x) — మార్చడానికి నొక్కండి',
+    toast: '🐇 వేగం: 1.5x (కొంచెం వేగం)',
     className: 'border-[#f0c766] bg-[#fff8e1] text-[#6e4900] hover:bg-[#ffefc2]',
   },
 };
@@ -49,6 +61,7 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
   const isPlaying = isActive && speech.status === 'playing';
   const isPaused = isActive && speech.status === 'paused';
   const speedMeta = SPEED_META[speech.rate] ?? SPEED_META[1];
+  const shouldShowSpeed = Boolean(label) || showSpeed;
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -58,10 +71,12 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
 
   const handleSpeedCycle = (e: React.MouseEvent) => {
     e.stopPropagation();
-    cycleSpeechRate();
+    const next = cycleSpeechRate();
+    playChime('tap');
+    onToast?.((SPEED_META[next] ?? SPEED_META[1]).toast);
   };
 
-  const speedButton = showSpeed ? (
+  const speedButton = shouldShowSpeed ? (
     <button
       type="button"
       onClick={handleSpeedCycle}

@@ -41,6 +41,57 @@ export interface SpeakOptions {
 }
 
 const RATE_STORAGE_KEY = 'dmb_speech_rate_v1';
+const VOICE_PREFS_KEY = 'dmb_voice_prefs_v1';
+
+export interface VoicePrefs {
+  te?: string;
+  en?: string;
+}
+
+function loadVoicePrefs(): VoicePrefs {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(VOICE_PREFS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object') {
+      const obj = parsed as Record<string, unknown>;
+      return {
+        te: typeof obj.te === 'string' && obj.te ? obj.te : undefined,
+        en: typeof obj.en === 'string' && obj.en ? obj.en : undefined,
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return {};
+}
+
+function saveVoicePrefs(prefs: VoicePrefs): void {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(VOICE_PREFS_KEY, JSON.stringify(prefs));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function applyAudioPlaybackRate(el: HTMLAudioElement, rate: SpeechRate): void {
+  try {
+    el.playbackRate = rate;
+    const pitchEl = el as HTMLAudioElement & {
+      preservesPitch?: boolean;
+      mozPreservesPitch?: boolean;
+      webkitPreservesPitch?: boolean;
+    };
+    if ('preservesPitch' in pitchEl) pitchEl.preservesPitch = true;
+    if ('mozPreservesPitch' in pitchEl) pitchEl.mozPreservesPitch = true;
+    if ('webkitPreservesPitch' in pitchEl) pitchEl.webkitPreservesPitch = true;
+  } catch {
+    // Ignore browser media quirks
+  }
+}
 
 function loadSavedRate(): SpeechRate {
   if (typeof window === 'undefined') return 1;
@@ -130,11 +181,7 @@ export function setSpeechRate(rate: SpeechRate): void {
   }
 
   if (activeAudio) {
-    try {
-      activeAudio.playbackRate = currentRate;
-    } catch {
-      // Ignore
-    }
+    applyAudioPlaybackRate(activeAudio, currentRate);
     setSnapshot({
       ...snapshot,
       rate: currentRate,
@@ -198,36 +245,91 @@ function clearPauseTimer(): void {
   }
 }
 
-function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-  const voices = window.speechSynthesis.getVoices();
+function scoreVoice(v: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): number {
   const isTe = lang.startsWith('te');
   const prefix = isTe ? 'te' : 'en';
-  const indianLocale = isTe ? /^te[-_]in\b/i : /^en[-_]in\b/i;
+  const vLang = v.lang.toLowerCase();
+  const name = v.name.toLowerCase();
 
-  const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
-  if (matching.length === 0) return undefined;
+  let score = 0;
+  // Strongly prefer Indian Telugu (te-IN) and Indian English (en-IN) locales.
+  if (isTe ? /^te[-_]in\b/i.test(v.lang) : /^en[-_]in\b/i.test(v.lang)) {
+    score += 100;
+  } else if (!isTe && /^en[-_](gb|us)\b/i.test(v.lang)) {
+    score += 45;
+  } else if (vLang.startsWith(prefix)) {
+    score += 40;
+  }
 
-  const scoreVoice = (v: SpeechSynthesisVoice): number => {
-    let score = 0;
-    const name = v.name.toLowerCase();
-    // Strongly prefer Indian Telugu / Indian English locales (handles both '-' and '_' tags on Android).
-    if (indianLocale.test(v.lang)) score += 100;
-    // Prefer warm/clear Google, Microsoft Natural, or Indian voices over legacy robotic system voices.
-    if (/google/i.test(name)) score += 30;
-    if (/natural|neural|online/i.test(name)) score += 20;
-    if (/shruti|neerja|heera|kalpana|priya|kavya|ananya|female|woman/i.test(name)) score += 15;
-    if (v.localService) score += 5;
-    return score;
-  };
-
-  return [...matching].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+  // Prefer clear Google and natural/neural/enhanced voices.
+  // Do not override Google Indian voices with localService or female heuristics.
+  if (/google/i.test(name)) score += 30;
+  if (/natural|neural|enhanced/i.test(name)) score += 20;
+  return score;
 }
 
-function getEffectiveTtsRate(rate: SpeechRate): number {
-  // Match the calm classroom pacing from the reference TaRL app (0.55 slow / 0.8 normal).
+export function normalizeSpeechText(rawText: string, lang: 'te-IN' | 'en-IN'): string {
+  const trimmed = rawText.replace(/[^\S\r\n]+/g, ' ').trim();
+  if (!trimmed) return '';
+  if (!lang.startsWith('te')) return trimmed;
+  return trimmed
+    .replace(/\+/g, ' ప్లస్ ')
+    .replace(/[−–]/g, ' మైనస్ ')
+    .replace(/×/g, ' ఇంటూ ')
+    .replace(/÷/g, ' భాగించు ')
+    .replace(/=/g, ' సమానం ')
+    .replace(/[^\S\r\n]+/g, ' ')
+    .trim();
+}
+
+export function getPreferredVoiceURI(lang: 'te-IN' | 'en-IN'): string {
+  const prefs = loadVoicePrefs();
+  return (lang.startsWith('te') ? prefs.te : prefs.en) ?? '';
+}
+
+export function setPreferredVoiceURI(lang: 'te-IN' | 'en-IN', uri: string): void {
+  const prefs = loadVoicePrefs();
+  const key: keyof VoicePrefs = lang.startsWith('te') ? 'te' : 'en';
+  if (uri) {
+    prefs[key] = uri;
+  } else {
+    delete prefs[key];
+  }
+  saveVoicePrefs(prefs);
+}
+
+export function getAvailableVoices(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const voices = window.speechSynthesis.getVoices();
+  const prefix = lang.startsWith('te') ? 'te' : 'en';
+  return voices
+    .filter((v) => v.lang.toLowerCase().startsWith(prefix))
+    .sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang));
+}
+
+export function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
+  const matching = getAvailableVoices(lang);
+  if (matching.length === 0) return undefined;
+  const preferredUri = getPreferredVoiceURI(lang);
+  if (preferredUri) {
+    const manual = matching.find((v) => v.voiceURI === preferredUri);
+    if (manual) return manual;
+  }
+  return matching[0];
+}
+
+export function getBestVoiceLabel(lang: 'te-IN' | 'en-IN'): string {
+  const best = getBestVoice(lang);
+  if (best) return `${best.name} (${best.lang})`;
+  return lang.startsWith('te')
+    ? 'తెలుగు వాయిస్ అందుబాటులో లేదు'
+    : 'Default English voice';
+}
+
+export function getTtsRateFor(rate: SpeechRate): number {
+  // Calm, kid-friendly classroom speeds matching the AP TaRL reading app.
   if (rate <= 0.5) return 0.55;
-  if (rate >= 1.5) return 1.15;
+  if (rate >= 1.5) return 1.1;
   return 0.8;
 }
 
@@ -256,8 +358,8 @@ function attachGlobalLifecycleListeners(): void {
  * Splits longer passages into short sentence chunks so Android Chrome never drops
  * long utterances after ~15s and Pause / Resume / Replay respond cleanly.
  */
-function splitIntoChunks(rawText: string): string[] {
-  const normalized = rawText.replace(/[^\S\r\n]+/g, ' ').trim();
+function splitIntoChunks(rawText: string, lang: 'te-IN' | 'en-IN'): string[] {
+  const normalized = normalizeSpeechText(rawText, lang);
   if (!normalized) return [];
 
   const parts = normalized
@@ -322,8 +424,8 @@ function speakChunkAt(index: number, activeSession: number): void {
     const utter = new SpeechSynthesisUtterance(chunks[index]);
     utter.lang = currentLang;
     if (match) utter.voice = match;
-    utter.rate = getEffectiveTtsRate(currentRate);
-    utter.pitch = 1.0;
+    utter.rate = getTtsRateFor(currentRate);
+    utter.pitch = 1;
 
     utter.onend = () => {
       if (activeSession !== sessionId) return;
@@ -469,11 +571,7 @@ export function resumeSpeech(): void {
   if (activeAudio) {
     const el = activeAudio;
     const activeSession = sessionId;
-    try {
-      el.playbackRate = currentRate;
-    } catch {
-      // Ignore
-    }
+    applyAudioPlaybackRate(el, currentRate);
     setSnapshot({
       ...snapshot,
       status: 'playing',
@@ -499,7 +597,7 @@ export function replaySpeech(): void {
   if (activeAudio && activeAudioSrc) {
     try {
       activeAudio.currentTime = 0;
-      activeAudio.playbackRate = currentRate;
+      applyAudioPlaybackRate(activeAudio, currentRate);
       activeAudio.play().catch(() => {
         disposeActiveAudio();
         startSpeechSynthesis(currentText, currentLang, currentSourceId, activeFallback);
@@ -525,7 +623,7 @@ export function replaySpeech(): void {
     // Ignore
   }
   if (chunks.length === 0) {
-    chunks = splitIntoChunks(currentText);
+    chunks = splitIntoChunks(currentText, currentLang);
   }
   currentChunk = 0;
   speakChunkAt(0, sessionId);
@@ -577,7 +675,7 @@ function startSpeechSynthesis(
   currentLang = lang;
   currentSourceId = sourceId;
   activeFallback = onFallback;
-  chunks = splitIntoChunks(clean);
+  chunks = splitIntoChunks(clean, lang);
   currentChunk = 0;
 
   speakChunkAt(0, activeSession);
@@ -612,7 +710,7 @@ function startAudioFile(
   try {
     const audio = new Audio(audioSrc);
     audio.preload = 'auto';
-    audio.playbackRate = currentRate;
+    applyAudioPlaybackRate(audio, currentRate);
     activeAudio = audio;
     activeAudioSrc = audioSrc;
 

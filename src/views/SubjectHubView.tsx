@@ -1,7 +1,7 @@
 import {BookOpen, Clock, PencilLine} from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
-import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
+import type {SelfCheckLevel, SemesterId, SubjectId, UnitLesson} from '../types/curriculum';
 
 interface SubjectHubViewProps {
   subject: SubjectId;
@@ -85,7 +85,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
-  const [semester, setSemester] = useState<'sem1' | 'sem2'>('sem2');
+  const [semester, setSemester] = useState<SemesterId>('sem2');
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('wb');
 
   useEffect(() => {
@@ -93,13 +93,24 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   }, [subject]);
 
   const m = META[subject];
-  const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
-  const totalSteps = lessons.reduce((acc, l) => acc + l.steps.length, 0);
-  const doneSteps = lessons.reduce(
+  const sem1Lessons = lessons.filter((l) => l.semester === 'sem1');
+  const sem2Lessons = lessons.filter((l) => (l.semester ?? 'sem2') === 'sem2');
+  const visibleLessons = semester === 'sem1' ? sem1Lessons : sem2Lessons;
+
+  const tbReadyCount = visibleLessons.filter((l) => !!getTextbookLesson(l.id)).length;
+  const totalSteps = visibleLessons.reduce((acc, l) => acc + l.steps.length, 0);
+  const doneSteps = visibleLessons.reduce(
     (acc, l) => acc + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
     0,
   );
   const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+
+  const sem1TabLabel =
+    sem1Lessons.length > 0 ? `సెమిస్టర్ – 1 (${sem1Lessons.length})` : m.sem1Tab;
+  const sem2TabLabel =
+    sem2Lessons.length > 0
+      ? `${m.sem2TabPrefix} (${sem2Lessons.length})`
+      : `${m.sem2TabPrefix} (ప్రస్తుతం)`;
 
   return (
     <div className="space-y-4">
@@ -127,11 +138,11 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       </section>
 
-      {/* Semester Switcher: Semester 1 (left, Coming Soon) | Semester 2 (right, active green) */}
+      {/* Semester Switcher: సెమిస్టర్ – 1 (left) | సెమిస్టర్ – 2 (right, default active) */}
       <div
         role="tablist"
         aria-label={subject === 'english' ? 'Semester selection' : 'సెమిస్టర్ ఎంపిక'}
-        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#cde3d5] bg-white p-1.5 shadow-sm"
+        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#d6e4dc] bg-white p-1.5 shadow-sm"
       >
         <button
           type="button"
@@ -144,7 +155,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               : 'bg-transparent text-[#244134] hover:bg-[#f2f8f4]'
           }`}
         >
-          <span>{m.sem1Tab}</span>
+          <span>{sem1TabLabel}</span>
         </button>
         <button
           type="button"
@@ -157,13 +168,11 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               : 'bg-transparent text-[#244134] hover:bg-[#f2f8f4]'
           }`}
         >
-          <span>
-            {m.sem2TabPrefix} ({lessons.length})
-          </span>
+          <span>{sem2TabLabel}</span>
         </button>
       </div>
 
-      {semester === 'sem1' ? (
+      {visibleLessons.length === 0 ? (
         <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-6 text-center shadow-[0_3px_12px_rgba(27,122,69,0.08)] space-y-3">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e6f4ea] text-[#0d734c]">
             <Clock className="h-7 w-7" />
@@ -172,13 +181,15 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           <p className="mx-auto max-w-md text-xs sm:text-sm font-medium text-[#4f6a5c]">
             {m.comingSoonBody}
           </p>
-          <button
-            type="button"
-            onClick={() => setSemester('sem2')}
-            className="mt-1 inline-flex items-center justify-center rounded-xl bg-[#0d734c] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#0a5d3d] transition cursor-pointer"
-          >
-            {m.backToSem2Label}
-          </button>
+          {semester === 'sem1' && sem2Lessons.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setSemester('sem2')}
+              className="mt-1 inline-flex items-center justify-center rounded-xl bg-[#0d734c] px-5 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#0a5d3d] transition cursor-pointer"
+            >
+              {m.backToSem2Label}
+            </button>
+          )}
         </section>
       ) : (
         <>
@@ -214,7 +225,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               }`}
             >
               <PencilLine className="h-4 w-4 shrink-0" />
-              <span>వర్క్‌బుక్ (WB · {lessons.length})</span>
+              <span>వర్క్‌బుక్ (WB · {visibleLessons.length})</span>
             </button>
           </div>
 
@@ -300,7 +311,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
 
           {/* 2-Column Lesson Grid */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {lessons.map((lesson) => {
+            {visibleLessons.map((lesson) => {
               const tbLesson = getTextbookLesson(lesson.id);
               const tbTotal = tbLesson ? getTextbookStepCount(lesson.id) : 0;
               const tbDone = tbLesson

@@ -10,7 +10,13 @@ import {ENGLISH_LESSONS, ENGLISH_MISCONCEPTIONS} from './data/english';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
 import {getTextbookLesson} from './data/textbookIndex';
-import {isAppMuted, setAppMuted, playChime, stopSpeech} from './lib/audio';
+import {
+  getAvailableVoices,
+  isAppMuted,
+  playChime,
+  setAppMuted,
+  stopSpeech,
+} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
 import {FrontMatterView} from './views/FrontMatterView';
@@ -53,6 +59,22 @@ export default function App() {
     loadJson<Record<string, SelfCheckLevel>>(LEVELS_KEY, {}),
   );
   const [toast, setToast] = useState<string | null>(null);
+  const [missingTeluguVoice, setMissingTeluguVoice] = useState(false);
+  const [voiceBannerDismissed, setVoiceBannerDismissed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const checkVoices = () => {
+      const all = window.speechSynthesis.getVoices();
+      if (all.length === 0) return;
+      setMissingTeluguVoice(getAvailableVoices('te-IN').length === 0);
+    };
+    checkVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', checkVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', checkVoices);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowSplash(false), 1850);
@@ -343,6 +365,28 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-[5px] w-full bg-[#138808]" />
       </header>
+
+      {/* Dismissible banner when voices loaded with no Telugu voice */}
+      {missingTeluguVoice && !voiceBannerDismissed && (
+        <div
+          role="status"
+          className="mx-auto mt-2.5 w-full max-w-[720px] px-3"
+        >
+          <div className="flex items-start justify-between gap-2.5 rounded-2xl border border-[#f0c766] bg-[#fff8e1] px-3.5 py-2.5 text-xs font-bold text-[#6e4900] shadow-sm">
+            <p className="leading-snug">
+              తెలుగు వాయిస్ కోసం: Settings → Text-to-speech → Google → Install voice data → తెలుగు ఇన్‌స్టాల్ చేయండి.
+            </p>
+            <button
+              type="button"
+              onClick={() => setVoiceBannerDismissed(true)}
+              aria-label="సూచన మూసివేయి"
+              className="shrink-0 rounded-full px-1.5 py-0.5 text-base leading-none text-[#6e4900] hover:bg-[#ffefc2] cursor-pointer"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-44">
