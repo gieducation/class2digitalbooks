@@ -201,11 +201,34 @@ function clearPauseTimer(): void {
 function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
   const voices = window.speechSynthesis.getVoices();
-  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
-  return (
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix))
-  );
+  const isTe = lang.startsWith('te');
+  const prefix = isTe ? 'te' : 'en';
+  const indianLocale = isTe ? /^te[-_]in\b/i : /^en[-_]in\b/i;
+
+  const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+  if (matching.length === 0) return undefined;
+
+  const scoreVoice = (v: SpeechSynthesisVoice): number => {
+    let score = 0;
+    const name = v.name.toLowerCase();
+    // Strongly prefer Indian Telugu / Indian English locales (handles both '-' and '_' tags on Android).
+    if (indianLocale.test(v.lang)) score += 100;
+    // Prefer warm/clear Google, Microsoft Natural, or Indian voices over legacy robotic system voices.
+    if (/google/i.test(name)) score += 30;
+    if (/natural|neural|online/i.test(name)) score += 20;
+    if (/shruti|neerja|heera|kalpana|priya|kavya|ananya|female|woman/i.test(name)) score += 15;
+    if (v.localService) score += 5;
+    return score;
+  };
+
+  return [...matching].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+}
+
+function getEffectiveTtsRate(rate: SpeechRate): number {
+  // Match the calm classroom pacing from the reference TaRL app (0.55 slow / 0.8 normal).
+  if (rate <= 0.5) return 0.55;
+  if (rate >= 1.5) return 1.15;
+  return 0.8;
 }
 
 function attachGlobalLifecycleListeners(): void {
@@ -297,10 +320,10 @@ function speakChunkAt(index: number, activeSession: number): void {
 
   try {
     const utter = new SpeechSynthesisUtterance(chunks[index]);
-    utter.lang = match ? match.lang : currentLang;
+    utter.lang = currentLang;
     if (match) utter.voice = match;
-    utter.rate = currentRate;
-    utter.pitch = 1.05;
+    utter.rate = getEffectiveTtsRate(currentRate);
+    utter.pitch = 1.0;
 
     utter.onend = () => {
       if (activeSession !== sessionId) return;
