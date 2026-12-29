@@ -48,7 +48,7 @@ export const MisconceptionsView: React.FC<MisconceptionsViewProps> = ({
             onClick={() => setFilter(f.id)}
             className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-extrabold whitespace-nowrap cursor-pointer transition ${
               filter === f.id
-                ? 'border-2 border-[#e59bb6] bg-[#ffe4ed] text-[#a92252] shadow-sm'
+                ? 'bg-[#c42a60] text-white shadow-sm'
                 : 'border border-[#f2c6d5] bg-white text-[#c42a60] hover:bg-[#fff0f5]'
             }`}
           >
